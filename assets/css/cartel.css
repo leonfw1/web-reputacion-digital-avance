@@ -1,0 +1,22 @@
+/* Cartel "Sitio en construcción" de la versión para mostrar. Usa los colores y botones de rd.css */
+.cartel {
+  width: min(420px, calc(100vw - 32px)); margin: auto; padding: 2.4rem 1.8rem 2rem; border: 0; border-radius: 28px;
+  background: var(--white); color: var(--text); text-align: center; box-shadow: var(--shadow);
+}
+.cartel::backdrop { background: rgba(20, 23, 58, .45); }
+.cartel[open] { animation: cartel-entra .35s cubic-bezier(.2, .8, .3, 1); }
+.cartel[open]::backdrop { animation: cartel-fondo .3s ease; }
+.cartel svg { width: 92px; height: 92px; margin: 0 auto 1.2rem; }
+.cartel h2 { font-size: 1.55rem; line-height: 1.25; outline: 0; }
+.cartel h2 .hl { display: block; }
+.cartel .btn { margin-top: 1.6rem; }
+@keyframes cartel-entra { from { opacity: 0; transform: translateY(18px); } }
+@keyframes cartel-fondo { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cartel[open], .cartel[open]::backdrop { animation: none; } }
+
+/* Campañas: sin el recuadro pendiente, el bloque de México va centrado */
+#mexico .tag { margin-bottom: .8rem; }
+#mexico .actions { margin-top: 1.6rem; }
+
+/* Pie: sin "Con quiénes trabajamos" quedan dos columnas */
+@media (min-width: 861px) { .footer-grid:not(:has(.footer-para)) { grid-template-columns: minmax(0, 1fr) auto; } }
