@@ -627,7 +627,7 @@ html:not(.js) .quien :is(.show-pause, .quien-flechas) { display: none; }
 .band h2 { color: var(--white); font-weight: 800; font-size: clamp(1.5rem, 3vw, 2.1rem); }
 .band p { margin-top: .4rem; }
 .band .btn-ghost { border-color: var(--white); }
-.band--quote .container { justify-content: center; }
+.band--quote { padding-block: clamp(20px, 2vw, 26px); } .band--quote .container { justify-content: center; }
 .band--quote p { margin: 0; max-width: 24em; text-align: center; text-wrap: balance; font-weight: 800; font-size: clamp(1.4rem, 3.6vw, 2.5rem); line-height: 1.12; letter-spacing: -.03em; text-transform: uppercase; }
 
 /* Informes */
@@ -899,19 +899,10 @@ input, select, textarea { font: 400 1rem/1.4 var(--font-head); color: var(--ink)
 @media (hover: hover) { .medios-cinta li:hover img { filter: none; opacity: 1; } }
 
 /* ---------- Equipo ---------- */
-.duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 26px); }
-.duo li { display: grid; grid-template-columns: clamp(130px, 15vw, 190px) minmax(0, 1fr); align-items: center; gap: clamp(18px, 2.2vw, 32px); padding: clamp(1.3rem, 2.2vw, 2rem); border: 1px solid var(--line); border-radius: 24px; background: var(--white); }
-.duo img { width: 100%; border-radius: 50%; }
-.duo .area { font-weight: 700; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
-.duo h3 { margin: .35rem 0 .1rem; font-size: clamp(1.2rem, 1.9vw, 1.5rem); }
-.duo p { font-size: .95rem; line-height: 1.55; text-wrap: wrap; }
-.duo .cargo { margin-bottom: .6rem; color: var(--muted); }
 .duo-ir { display: flex; gap: .3rem; margin: .7rem 0 0 -7px; }
 .duo-ir a { display: grid; place-items: center; width: 42px; height: 42px; color: var(--pink); }
 .duo-ir a:hover { color: var(--pink-700); }
 .duo-ir svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 1040px) { .duo { grid-template-columns: minmax(0, 1fr); } }
-.duo-boton { margin-top: clamp(22px, 2.6vw, 32px); }
 
 /* ---------- Nosotros ---------- */
 @media (min-width: 861px) { .page-hero--ancho h1 { max-width: none; font-size: clamp(2.2rem, 4.2vw, 3.2rem); } }
@@ -943,31 +934,30 @@ input, select, textarea { font: 400 1rem/1.4 var(--font-head); color: var(--ink)
 .rueda h3 { margin-bottom: .5rem; font-size: calc(var(--d) * .076); font-weight: 800; line-height: 1.12; }
 .rueda-centro p { font-size: clamp(.86rem, calc(var(--d) * .035), 1.05rem); line-height: 1.45; color: var(--text); text-wrap: balance; }
 
-/* Dos tarjetas a todo el ancho, una debajo de la otra. El retrato llega al borde; en la segunda va a la derecha */
-.perfiles { display: grid; gap: clamp(16px, 1.8vw, 24px); max-width: 1010px; margin: clamp(26px, 3.2vw, 42px) auto 0; text-align: left; }
-.perfiles li { display: grid; grid-template-columns: 224px minmax(0, 1fr); overflow: hidden; border-radius: 28px; background: var(--white); box-shadow: 0 24px 60px -34px rgba(20, 23, 58, .38), 0 0 0 1px var(--line); }
-.perfiles li:nth-child(even) { grid-template-columns: minmax(0, 1fr) 224px; }
-.perfiles li:nth-child(even) img { order: 1; }
-.perfiles img { width: 100%; height: 0; min-height: 100%; object-fit: cover; /* el alto lo decide el texto, no la foto */ object-position: 50% 0; }
-.perfiles li > div { align-self: center; padding: 1.4rem clamp(1.5rem, 3.2vw, 2.6rem); }
-.perfil-n { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .9rem; }
-.perfiles h3 { font-weight: 700; font-size: clamp(1.4rem, 2.4vw, 1.85rem); line-height: 1.15; }
-.perfiles .cargo { margin-bottom: .7rem; font-weight: 600; color: var(--ink); }
-.perfiles .cargo + p { font-size: .98rem; line-height: 1.62; text-wrap: wrap; }
-.perfiles .duo-ir { gap: 0; margin: 0; }
-/* La segunda es el reflejo de la primera: texto hacia la derecha, junto a la foto, y los enlaces a la izquierda del nombre */
-@media (min-width: 601px) {
-  .perfiles li:nth-child(even) { text-align: right; }
-  .perfiles li:nth-child(even) .perfil-n { flex-direction: row-reverse; }
-}
-@media (min-width: 601px) and (max-width: 860px) {
-  .perfiles li { grid-template-columns: 200px minmax(0, 1fr); }
-  .perfiles li:nth-child(even) { grid-template-columns: minmax(0, 1fr) 200px; }
-  .perfiles li > div { padding: 1.4rem 1.6rem; }
-  .perfiles h3 { font-size: 1.25rem; }
-  .perfiles .cargo { font-size: .9rem; }
-  .perfiles .cargo + p { font-size: .92rem; line-height: 1.55; }
-}
+/* José, en la portada y en Nosotros: retrato de medio cuerpo hasta el borde de la tarjeta y texto al lado */
+.lider { display: grid; grid-template-columns: minmax(0, .52fr) minmax(0, 1fr); min-height: min(345px, 33vw); overflow: hidden; max-width: 1010px; margin-inline: auto; border-radius: 28px; background: var(--white); box-shadow: 0 24px 60px -34px rgba(20, 23, 58, .38), 0 0 0 1px var(--line); text-align: left; }
+/* Portada: la sección de José, más junta con la anterior y con el cierre */
+.section:has(+ #equipo) { padding-bottom: 26px; }
+.section + #equipo { padding-block: 26px 34px; }
+.section + #equipo + .closing { padding-top: 28px; }
+/* Nosotros: secciones más juntas. Arriba queda el aire que necesita la sombra de la tarjeta */
+#direccion { padding-bottom: 34px; }
+#direccion ~ #equipo { padding-block: 26px; }
+#direccion ~ #especialidades { padding-top: 26px; }
+.page-hero .lider { margin-top: clamp(26px, 3.2vw, 42px); }
+.lider img { width: 100%; height: 0; min-height: 100%; object-fit: cover; object-position: 50% 100%; } /* el recorte termina en la punta de la corbata; el alto lo decide el texto */
+.lider > div { align-self: center; padding: clamp(1.4rem, 2.6vw, 2.2rem) clamp(1.5rem, 3.4vw, 3rem); }
+.lider :is(h2, h3) { font-weight: 800; font-size: clamp(1.45rem, 2.9vw, 2.2rem); line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; } /* nombre e íconos en un solo renglón */
+.lider .cargo { margin: .5rem 0 1rem; font-weight: 600; color: var(--pink); }
+.lider .cargo + p { font-size: 1.05rem; line-height: 1.7; text-wrap: pretty; }
+.lider-n { display: flex; align-items: center; gap: .3rem 1.1rem; }
+.lider-n .duo-ir { flex: none; gap: 0; margin: 0; }
+.lider-n .duo-ir a { width: 38px; }
+
+.lider-ir { margin-top: 1.5rem; }
+.duo-ir .lleno { width: 24px; height: 24px; fill: currentColor; stroke: none; }
+@media (max-width: 600px) { .lider { grid-template-columns: minmax(0, 1fr); } .lider img { height: auto; min-height: 0; aspect-ratio: 1 / 1; } .lider-n { flex-wrap: wrap; } .lider-n .duo-ir { margin-left: -5px; } }
+.lider-ir .duo-ir:first-child { margin-left: -7px; }
 
 /* ---------- Cómo medimos ---------- */
 #ruta-lead { max-width: 44em; }
@@ -1134,19 +1124,9 @@ input, select, textarea { font: 400 1rem/1.4 var(--font-head); color: var(--ink)
 
 @media (max-width: 860px) {
   .rueda { --d: min(440px, 100vw - 2 * var(--gutter)); }
-  .duo, .ficha, .caso ol, .mirada, .dupla, .dupla--isn { grid-template-columns: minmax(0, 1fr); }
+  .ficha, .caso ol, .mirada, .dupla, .dupla--isn { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
-  .duo li { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1rem; text-align: center; }
-  .duo img { width: 150px; }
-  .duo-ir { justify-content: center; margin-left: 0; }
-  .perfiles li, .perfiles li:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
-  .perfiles li:nth-child(even) img { order: 0; }
-  .perfiles img { height: auto; min-height: 0; aspect-ratio: 1; }
-  .perfiles h3 { font-size: clamp(1.02rem, 5vw, 1.3rem); }
-  .perfil-n { gap: 0 .3rem; }
-  .perfiles .duo-ir { margin-left: -7px; }
-  .perfiles .cargo { font-size: .93rem; }
   .fuente { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: .5rem; }
   .fuente-n { padding-bottom: .3rem; }
   .ruta a { font-size: .8rem; }
